@@ -31,7 +31,11 @@ export default function StatCounter({
   delayMs = 0,
   className,
 }: Props) {
-  const [display, setDisplay] = useState(() => format(0, decimals, pad));
+  // Server-render the real value so crawlers and no-JS readers never see 0.
+  // Until hydration CSS hides it ([data-countup-pending]); then it resets to 0
+  // and counts up once scrolled into view.
+  const [display, setDisplay] = useState(() => format(value, decimals, pad));
+  const [pending, setPending] = useState(true);
   const ref = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
@@ -39,16 +43,17 @@ export default function StatCounter({
     if (!el) return;
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let frame = 0;
     let started = false;
+    let frame = 0;
+    const reset = requestAnimationFrame(() => {
+      if (!reduce) setDisplay(format(0, decimals, pad));
+      setPending(false);
+    });
 
     const run = () => {
       if (started) return;
       started = true;
-      if (reduce) {
-        setDisplay(format(value, decimals, pad));
-        return;
-      }
+      if (reduce) return;
       const t0 = performance.now() + delayMs;
       const tick = (now: number) => {
         const t = Math.min(1, Math.max(0, (now - t0) / durationMs));
@@ -72,12 +77,17 @@ export default function StatCounter({
 
     return () => {
       io.disconnect();
+      cancelAnimationFrame(reset);
       if (frame) cancelAnimationFrame(frame);
     };
   }, [value, decimals, pad, durationMs, delayMs]);
 
   return (
-    <span ref={ref} className={className}>
+    <span
+      ref={ref}
+      className={className}
+      data-countup-pending={pending ? "" : undefined}
+    >
       {prefix}
       {display}
       {suffix}

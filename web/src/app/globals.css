@@ -250,6 +250,20 @@
   }
 }
 
+/* Stat counters ship their real value in the HTML; with JS on, hide it until
+   hydration resets it to 0 for the count-up. If JS never runs, reveal after 3s. */
+@media (scripting: enabled) {
+  [data-countup-pending] {
+    visibility: hidden;
+    animation: countup-fallback 0s 3s forwards;
+  }
+}
+@keyframes countup-fallback {
+  to {
+    visibility: visible;
+  }
+}
+
 /* Project details modal */
 html:has(dialog.project-dialog[open]) {
   overflow: hidden;
