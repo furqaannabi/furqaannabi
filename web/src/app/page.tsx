@@ -52,7 +52,7 @@ function WinCard({
       className="module-border card-hover bg-[#0A0A0A] p-3 sm:p-4 flex flex-col gap-3 group relative h-full"
     >
       <WinDetails win={win} rank={index + 1} total={HACKATHON_WINS.length} />
-      <div className="flex items-start justify-between gap-2 max-sm:flex-col">
+      <div className="flex items-start justify-between gap-2">
         <h3
           className={`${
             featured
@@ -72,7 +72,7 @@ function WinCard({
           {win.prize}
         </span>
       </div>
-      <div className="flex items-start justify-between gap-2 max-sm:flex-col max-sm:gap-1">
+      <div className="flex items-start justify-between gap-2">
         <span className="font-label-caps text-label-caps text-on-surface-variant">
           {`${win.placement} // ${win.event}`}
         </span>
@@ -440,16 +440,16 @@ export default function Home() {
                 SORTED_BY_PRIZE
               </span>
             </div>
-            <div className="grid grid-cols-2 gap-gutter p-module-padding md:flex md:flex-col">
-              {/* Featured wins (on phones both groups flow into the parent 2-col grid) */}
-              <div className="contents md:grid md:grid-cols-3 md:gap-gutter">
+            <div className="flex flex-col gap-gutter p-module-padding">
+              {/* Featured wins */}
+              <div className="grid grid-cols-1 gap-gutter md:grid-cols-3">
                 {FEATURED_WINS.map((win, i) => (
                   <WinCard key={win.name} win={win} index={i} featured />
                 ))}
               </div>
 
               {/* Remaining wins */}
-              <div className="contents md:grid md:grid-cols-2 lg:grid-cols-4 md:gap-gutter">
+              <div className="grid grid-cols-1 gap-gutter md:grid-cols-2 lg:grid-cols-4">
                 {COMPACT_WINS.map((win, i) => (
                   <WinCard key={win.name} win={win} index={i + FEATURED_COUNT} />
                 ))}

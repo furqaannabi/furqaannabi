@@ -54,7 +54,7 @@ export const HACKATHON_WINS: Win[] = [
     stack: ["SOLIDITY", "BASE", "LLM", "TEE"],
     href: "https://github.com/furqaannabi/DealForge",
     proof: "https://synthesis.md/projects/#project/dealforge-9b3f",
-    team: ["Apurvborhade", "ChanD-Agentic"],
+    team: ["Apurvborhade", "ChanX21"],
   },
   {
     name: "ArcFlow",
