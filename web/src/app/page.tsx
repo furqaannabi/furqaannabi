@@ -108,14 +108,14 @@ function WinCard({
           </span>
         )}
       </div>
-      <div className="mt-auto pt-2 border-t border-surface-variant font-label-caps text-label-caps text-outline flex flex-wrap items-center gap-x-4 gap-y-1 relative z-10">
+      <div className="mt-auto pt-2 border-t border-surface-variant font-label-caps text-label-caps text-outline flex flex-wrap items-center gap-x-3 gap-y-1 relative z-10">
         <a
           href={win.href}
           target="_blank"
           rel="noopener noreferrer"
           className="hover:text-secondary transition-colors"
         >
-          [ VIEW_SOURCE ]
+          [ SOURCE ]
         </a>
         {win.proof && (
           <a
@@ -418,9 +418,6 @@ export default function Home() {
                         {`[ ${link.label} ]`}
                       </a>
                     ))}
-                    {v.team && v.team.length > 0 && (
-                      <TeamStack team={v.team} className="ml-3" />
-                    )}
                   </div>
                 </li>
               ))}

@@ -3,7 +3,11 @@ import Image from "next/image";
 const avatarSrc = (login: string) => `https://github.com/${login}.png?size=96`;
 const profileHref = (login: string) => `https://github.com/${login}`;
 
-/** Overlapping stack of teammate GitHub avatars, each linking to the profile. */
+/** Me first, then teammates (data lists teammates only). */
+const OWNER = "furqaannabi";
+const withOwner = (team: string[]) => [OWNER, ...team.filter((l) => l !== OWNER)];
+
+/** Row of round team GitHub avatars (me first), each linking to the profile. */
 export function TeamStack({
   team,
   className = "",
@@ -13,17 +17,17 @@ export function TeamStack({
 }) {
   return (
     <ul
-      aria-label={`Built with ${team.map((l) => `@${l}`).join(", ")}`}
-      className={`flex items-center -space-x-1 ${className}`}
+      aria-label={`Team: ${withOwner(team).map((l) => `@${l}`).join(", ")}`}
+      className={`flex items-center gap-1 xl:gap-1.5 ${className}`}
     >
-      {team.map((login) => (
-        <li key={login} className="relative hover:z-10 focus-within:z-10">
+      {withOwner(team).map((login) => (
+        <li key={login}>
           <a
             href={profileHref(login)}
             target="_blank"
             rel="noopener noreferrer"
             title={`@${login}`}
-            className="team-avatar block w-6 h-6 border border-surface-container-lowest bg-surface-variant overflow-hidden"
+            className="team-avatar block w-5 h-5 xl:w-6 xl:h-6 rounded-full bg-surface-variant overflow-hidden"
           >
             <Image
               src={avatarSrc(login)}
@@ -43,20 +47,20 @@ export function TeamStack({
 export function TeamList({ team }: { team: string[] }) {
   return (
     <ul className="flex flex-wrap gap-2">
-      {team.map((login) => (
+      {withOwner(team).map((login) => (
         <li key={login}>
           <a
             href={profileHref(login)}
             target="_blank"
             rel="noopener noreferrer"
-            className="team-avatar flex items-center gap-2 border border-surface-variant pr-3 font-label-caps text-label-caps text-on-surface-variant hover:text-secondary hover:border-outline transition-colors"
+            className="team-avatar flex items-center gap-2 border border-surface-variant p-1 pr-3 font-label-caps text-label-caps text-on-surface-variant hover:text-secondary hover:border-outline transition-colors"
           >
             <Image
               src={avatarSrc(login)}
               alt=""
-              width={32}
-              height={32}
-              className="w-8 h-8 object-cover bg-surface-variant"
+              width={28}
+              height={28}
+              className="w-7 h-7 rounded-full object-cover bg-surface-variant"
             />
             {`@${login}`}
           </a>

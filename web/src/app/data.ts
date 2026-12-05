@@ -168,8 +168,6 @@ export type Venture = {
   points: string[];
   stack: string[];
   links: { label: string; href: string }[];
-  /** Teammates' GitHub logins (not including me) */
-  team?: string[];
 };
 
 /** Startups, newest first */
@@ -188,7 +186,6 @@ export const VENTURES: Venture[] = [
     ],
     stack: ["SOLIDITY", "LENS", "NODE.JS", "IPFS"],
     links: [{ label: "SOURCE", href: "https://github.com/furqaannabi/memed" }],
-    team: ["codypharm", "Apurvborhade", "ChanX21"],
   },
   {
     name: "Werepl",

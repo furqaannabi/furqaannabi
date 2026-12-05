@@ -132,7 +132,7 @@ export default function WinDetails({
                 {win.team && win.team.length > 0 && (
                   <div>
                     <div className="font-label-caps text-label-caps text-outline mb-2">
-                      &gt; BUILT_WITH
+                      &gt; TEAM
                     </div>
                     <TeamList team={win.team} />
                   </div>
