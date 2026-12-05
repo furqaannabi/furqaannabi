@@ -5,6 +5,7 @@ import NavLinks from "./NavLinks";
 import StatCounter from "./StatCounter";
 import Effects from "./Effects";
 import WinDetails from "./WinDetails";
+import VentureBody from "./VentureBody";
 import { TeamStack } from "./TeamAvatars";
 import {
   HACKATHON_WINS,
@@ -380,40 +381,7 @@ export default function Home() {
                       {` // ${v.role}`}
                     </span>
                   </h3>
-                  <p className="font-body-md text-body-md text-on-surface mt-2 max-w-3xl">
-                    {v.summary}
-                  </p>
-                  <ul className="mt-3 flex flex-col gap-1 font-body-md text-body-md text-on-surface-variant text-sm max-w-3xl">
-                    {v.points.map((point) => (
-                      <li key={point} className="flex gap-2">
-                        <span className="text-secondary" aria-hidden="true">
-                          &gt;
-                        </span>
-                        <span>{point}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="mt-3 flex flex-wrap items-center gap-1.5">
-                    {v.stack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="bg-surface-variant text-on-surface px-1.5 py-0.5 font-label-caps text-label-caps text-[10px]"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                    {v.links.map((link) => (
-                      <a
-                        key={link.href}
-                        href={link.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="ml-2 font-label-caps text-label-caps text-outline hover:text-secondary transition-colors"
-                      >
-                        {`[ ${link.label} ]`}
-                      </a>
-                    ))}
-                  </div>
+                  <VentureBody venture={v} />
                 </li>
               ))}
             </ol>
