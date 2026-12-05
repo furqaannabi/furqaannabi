@@ -80,30 +80,25 @@ function WinCard({
           {win.date}
         </span>
       </div>
+      {/* Phones get a compact card; description and stack live in the tap-to-open modal */}
       <p
-        className={`font-body-md text-body-md text-on-surface text-sm ${
-          featured ? "max-sm:line-clamp-2" : "line-clamp-2 text-on-surface-variant"
+        className={`max-sm:hidden font-body-md text-body-md text-on-surface text-sm ${
+          featured ? "" : "line-clamp-2 text-on-surface-variant"
         }`}
       >
         {win.description}
       </p>
-      <div className="flex flex-wrap gap-1.5">
-        {(featured ? win.stack : win.stack.slice(0, 3)).map((tech, i) => (
+      <div className="max-sm:hidden flex flex-wrap gap-1.5">
+        {(featured ? win.stack : win.stack.slice(0, 3)).map((tech) => (
           <span
             key={tech}
-            className={`bg-surface-variant text-on-surface px-1.5 py-0.5 font-label-caps text-label-caps text-[10px] ${
-              i >= 3 ? "max-sm:hidden" : ""
-            }`}
+            className="bg-surface-variant text-on-surface px-1.5 py-0.5 font-label-caps text-label-caps text-[10px]"
           >
             {tech}
           </span>
         ))}
-        {win.stack.length > 3 && (
-          <span
-            className={`text-outline px-1 py-0.5 font-label-caps text-label-caps text-[10px] ${
-              featured ? "sm:hidden" : ""
-            }`}
-          >
+        {!featured && win.stack.length > 3 && (
+          <span className="text-outline px-1 py-0.5 font-label-caps text-label-caps text-[10px]">
             +{win.stack.length - 3}
           </span>
         )}
@@ -434,7 +429,8 @@ export default function Home() {
                 SYS_02 // HACKATHON_WINS
               </span>
               <span className="font-label-caps text-label-caps text-outline">
-                SORTED_BY_PRIZE
+                <span className="sm:hidden">TAP_FOR_DETAILS</span>
+                <span className="max-sm:hidden">SORTED_BY_PRIZE</span>
               </span>
             </div>
             <div className="flex flex-col gap-gutter p-module-padding">
