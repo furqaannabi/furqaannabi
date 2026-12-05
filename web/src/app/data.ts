@@ -9,6 +9,8 @@ export type Win = {
   stack: string[];
   href: string;
   proof?: string;
+  /** Teammates' GitHub logins (not including me) */
+  team?: string[];
 };
 
 export const HACKATHON_WINS: Win[] = [
@@ -24,6 +26,7 @@ export const HACKATHON_WINS: Win[] = [
     stack: ["SOLIDITY", "ARC", "WORLD_ID", "THE_GRAPH", "X402"],
     href: "https://github.com/furqaannabi/arcasset",
     proof: "https://ethglobal.com/showcase/arcasset-av1gr",
+    team: ["Apurvborhade"],
   },
   {
     name: "SSL — Stealth Settlement Layer",
@@ -37,6 +40,7 @@ export const HACKATHON_WINS: Win[] = [
     stack: ["SOLIDITY", "CHAINLINK_CRE", "WORLD_ID", "ACE", "TEE"],
     href: "https://github.com/furqaannabi/ssl",
     proof: "https://blog.chain.link/convergence-hackathon-winners/",
+    team: ["codypharm"],
   },
   {
     name: "DealForge",
@@ -50,6 +54,7 @@ export const HACKATHON_WINS: Win[] = [
     stack: ["SOLIDITY", "BASE", "LLM", "TEE"],
     href: "https://github.com/furqaannabi/DealForge",
     proof: "https://synthesis.md/projects/#project/dealforge-9b3f",
+    team: ["Apurvborhade", "ChanD-Agentic"],
   },
   {
     name: "ArcFlow",
@@ -63,6 +68,7 @@ export const HACKATHON_WINS: Win[] = [
     stack: ["SOLIDITY", "UNISWAP_V4", "CIRCLE_GATEWAY", "ENS"],
     href: "https://github.com/furqaannabi/arcflow",
     proof: "https://ethglobal.com/showcase/arcflow-rwysr",
+    team: ["codypharm"],
   },
   {
     name: "Memed.Fun",
@@ -76,6 +82,7 @@ export const HACKATHON_WINS: Win[] = [
     stack: ["SOLIDITY", "LENS", "NODE.JS", "IPFS"],
     href: "https://github.com/furqaannabi/memed",
     proof: "https://x.com/i/status/1929966819940676062",
+    team: ["codypharm", "Apurvborhade", "ChanX21"],
   },
   {
     name: "SAVR",
@@ -89,6 +96,7 @@ export const HACKATHON_WINS: Win[] = [
     stack: ["SOLIDITY", "AAVE", "CHAINLINK_CCIP", "LENS_CHAIN"],
     href: "https://github.com/furqaannabi/savr",
     proof: "https://x.com/i/status/1879908057700016179",
+    team: ["codypharm"],
   },
   {
     name: "RepCheck",
@@ -102,6 +110,7 @@ export const HACKATHON_WINS: Win[] = [
     stack: ["SOLIDITY", "QUICKNODE", "AVAIL", "PYUSD"],
     href: "https://github.com/furqaannabi/repcheck",
     proof: "https://build-on.devfolio.co/projects/repcheck-0e48",
+    team: ["ChanX21"],
   },
 ];
 
@@ -159,6 +168,8 @@ export type Venture = {
   points: string[];
   stack: string[];
   links: { label: string; href: string }[];
+  /** Teammates' GitHub logins (not including me) */
+  team?: string[];
 };
 
 /** Startups, newest first */
@@ -177,6 +188,7 @@ export const VENTURES: Venture[] = [
     ],
     stack: ["SOLIDITY", "LENS", "NODE.JS", "IPFS"],
     links: [{ label: "SOURCE", href: "https://github.com/furqaannabi/memed" }],
+    team: ["codypharm", "Apurvborhade", "ChanX21"],
   },
   {
     name: "Werepl",

@@ -236,6 +236,18 @@
     border-style: solid;
     z-index: 3;
   }
+
+  /* Teammate GitHub avatars: muted like the portrait, full colour on hover */
+  .team-avatar img {
+    filter: grayscale(1);
+    opacity: 0.8;
+    transition: filter 0.3s ease, opacity 0.3s ease;
+  }
+  .team-avatar:hover img,
+  .team-avatar:focus-visible img {
+    filter: none;
+    opacity: 1;
+  }
 }
 
 /* Project details modal */

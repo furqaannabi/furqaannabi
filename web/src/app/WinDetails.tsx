@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import type { Win } from "./data";
+import { TeamList } from "./TeamAvatars";
 
 /**
  * Full-card click target that opens a modal with the complete project record.
@@ -127,6 +128,15 @@ export default function WinDetails({
                     ))}
                   </div>
                 </div>
+
+                {win.team && win.team.length > 0 && (
+                  <div>
+                    <div className="font-label-caps text-label-caps text-outline mb-2">
+                      &gt; BUILT_WITH
+                    </div>
+                    <TeamList team={win.team} />
+                  </div>
+                )}
 
                 <div className="flex flex-wrap gap-4 pt-4 border-t border-surface-variant">
                   <a
